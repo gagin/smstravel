@@ -214,7 +214,8 @@ class MainActivity : Activity() {
         val batt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
         val rcs = RcsListener.granted(this)
         if (!rcs) cfg.p.edit().remove("rcs_since").apply()
-        val now = "$sms$notif$batt$rcs"
+        val lock = getSystemService(android.app.KeyguardManager::class.java).isDeviceSecure
+        val now = "$sms$notif$batt$rcs$lock"
         if (now == permsShown) return
         permsShown = now
         perms.removeAllViews()
@@ -244,6 +245,12 @@ class MainActivity : Activity() {
         row(batt, "Battery optimization exemption") {
             startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))
         }
+        if (lock) perms.addView(TextView(this).apply {
+            text = "⚠️ This phone has a screen lock. After a restart, nothing is forwarded until someone unlocks it. " +
+                "Some phones restart themselves after 3 days locked: look for \"Inactivity reboot\" or " +
+                "\"Advanced Protection\" in the security settings and turn it off. Before you travel, test with the " +
+                "phone left locked for 4 days."
+        })
     }
 
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()

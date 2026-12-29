@@ -16,8 +16,8 @@ android {
         // Do not raise to 37: Android 17 then withholds every SMS containing a code for three hours.
         //noinspection OldTargetApi
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
         buildConfigField("String", "TELEGRAM_BASE", "\"https://api.telegram.org\"")
         buildConfigField("String", "RCS_PACKAGES", "\"com.google.android.apps.messaging\"")
     }

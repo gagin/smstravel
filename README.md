@@ -11,7 +11,7 @@ Needs Android 8 or later. This is a personal project, tested mainly on an Androi
 
 ## Install
 
-1. Download [`apk/smstravel-1.5.apk`](apk/smstravel-1.5.apk) on the phone and open it. Allow installing from that source when asked. The checksum is in [`apk/SHA256SUMS`](apk/SHA256SUMS).
+1. Download [`apk/smstravel-1.6.apk`](apk/smstravel-1.6.apk) on the phone and open it. Allow installing from that source when asked. The checksum is in [`apk/SHA256SUMS`](apk/SHA256SUMS).
 2. **Android 13 and later:** if Android refuses the SMS permission, open the app's page in system settings, then ⋮ → **Allow restricted settings**, and try again.
 3. Open **smstravel** and tap each ❌ row under **Permissions** until all are ✅.
 
@@ -36,6 +36,12 @@ Needs Android 8 or later. This is a personal project, tested mainly on an Androi
 
 If nobody can unlock the phone while you are away, consider no screen lock, but then sign the phone in to a separate Google account that holds nothing else, and share the log folder from it with your main account. Without a SIM PIN, a screen lock does not protect new codes anyway: someone holding the phone can move the SIM to another one.
 
+### Phones that restart themselves
+
+Google has announced an optional Android feature that restarts a phone left locked for 3 days in a row. With a screen lock on, that would stop forwarding in the middle of a trip. It was [announced as part of Google Play services](https://9to5google.com/2025/04/16/android-auto-restart-security/), so an older Android version may not rule it out. It is also part of [Advanced Protection](https://support.google.com/android/answer/16339980), as "Inactivity Reboot". Leave Advanced Protection off on this phone, and turn off any similar setting under security.
+
+To check your phone, unlock it once, then leave it locked for at least 4 full days and send it an SMS. If the message is forwarded and no "restarted and is locked" alert came, the phone did not restart itself.
+
 ## Before you travel
 
 1. SIM in the phone, charger plugged in, Wi-Fi reconnects by itself after being switched off and on.
@@ -44,9 +50,10 @@ If nobody can unlock the phone while you are away, consider no screen lock, but 
 4. With the phone untouched for an hour, a real SMS from another phone arrives in Telegram, and in the log file as seen from another device.
 5. The "alive" message arrives the next day.
 6. Restart the phone and do not touch it. With no screen lock, a new SMS should be forwarded. With one, the "restarted and is locked" alert should arrive, and messages should follow once you unlock it.
-7. Automatic system updates are off, if the phone allows it (Developer options).
-8. Your carrier will still support the phone while you are away. Networks that shut down 3G may drop phones they have not certified for VoLTE.
-9. Turn off any other SMS forwarding app, or you get every message twice.
+7. With a screen lock on, the phone has passed the 4-day test above.
+8. Automatic system updates are off, if the phone allows it (Developer options).
+9. Your carrier will still support the phone while you are away. Networks that shut down 3G may drop phones they have not certified for VoLTE.
+10. Turn off any other SMS forwarding app, or you get every message twice.
 
 ## What to expect
 
