@@ -10,6 +10,16 @@ import java.util.Locale
 
 /** Pure functions, covered by JVM unit tests. */
 object Logic {
+    /** Elapsed time such as "4 d 3 h" or "12 min". */
+    fun span(ms: Long): String {
+        val min = ms / 60_000
+        return when {
+            min >= 1440 -> "${min / 1440} d ${min % 1440 / 60} h"
+            min >= 60 -> "${min / 60} h ${min % 60} min"
+            else -> "$min min"
+        }
+    }
+
     private val VANCOUVER: ZoneId = ZoneId.of("America/Vancouver")
     private val PERMANENT_SINCE = Instant.parse("2026-11-01T09:00:00Z")
 

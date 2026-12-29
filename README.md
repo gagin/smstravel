@@ -7,11 +7,11 @@ An Android app that forwards the SMS messages a phone receives to your own Teleg
 - A daily "alive" message, plus alerts for low battery and restarts, so you notice when something breaks.
 - Optional forwarding of RCS chats from Google Messages.
 
-Needs Android 8 or later. This is a personal project, tested mainly on an Android 12 emulator. **Test it thoroughly on your own phone before you depend on it**, and keep another way to sign in to anything important.
+Needs Android 8 or later. This is a personal project, tested mainly on an Android 12 emulator, with basic checks on Android 16. **Test it thoroughly on your own phone before you depend on it**, and keep another way to sign in to anything important.
 
 ## Install
 
-1. Download [`apk/smstravel-1.6.apk`](apk/smstravel-1.6.apk) on the phone and open it. Allow installing from that source when asked. The checksum is in [`apk/SHA256SUMS`](apk/SHA256SUMS).
+1. Download [`apk/smstravel-1.7.0.apk`](apk/smstravel-1.7.0.apk) on the phone and open it. Allow installing from that source when asked. The checksum is in [`apk/SHA256SUMS`](apk/SHA256SUMS).
 2. **Android 13 and later:** if Android refuses the SMS permission, open the app's page in system settings, then ⋮ → **Allow restricted settings**, and try again.
 3. Open **smstravel** and tap each ❌ row under **Permissions** until all are ✅.
 
@@ -38,9 +38,13 @@ If nobody can unlock the phone while you are away, consider no screen lock, but 
 
 ### Phones that restart themselves
 
-Google has announced an optional Android feature that restarts a phone left locked for 3 days in a row. With a screen lock on, that would stop forwarding in the middle of a trip. It was [announced as part of Google Play services](https://9to5google.com/2025/04/16/android-auto-restart-security/), so an older Android version may not rule it out. It is also part of [Advanced Protection](https://support.google.com/android/answer/16339980), as "Inactivity Reboot". Leave Advanced Protection off on this phone, and turn off any similar setting under security.
+Google has announced an optional Android feature that restarts a phone left locked for 3 days in a row. With a screen lock on, that would stop forwarding in the middle of a trip. It was [announced as part of Google Play services](https://9to5google.com/2025/04/16/android-auto-restart-security/), so an older Android version may not rule it out. It is also part of [Advanced Protection](https://support.google.com/android/answer/16339980), as "Inactivity Reboot". Where to look:
 
-To check your phone, unlock it once, then leave it locked for at least 4 full days and send it an SMS. If the message is forwarded and no "restarted and is locked" alert came, the phone did not restart itself.
+- **Android 16 and later:** Settings → Security & privacy → Advanced Protection. The app reads this and warns you if it is on. Turn it off on this phone.
+- **Samsung:** Settings → Security and privacy → More security settings → [Inactivity restart](https://www.androidpolice.com/your-galaxy-s26-restart-itself-after-72-hours/), reported on the Galaxy S26. Apps cannot read it.
+- **Others:** search Settings for "restart" and "reboot". There may be no visible setting, and apps cannot tell.
+
+To check your phone, unlock it once, then leave it locked for at least 4 full days. The app and its "alive" messages show how long the phone has been running since its last restart.
 
 ## Before you travel
 

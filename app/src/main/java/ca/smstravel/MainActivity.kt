@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import android.text.InputType
 import android.view.View
@@ -173,7 +174,8 @@ class MainActivity : Activity() {
         status.text = "Last SMS: ${db.lastSmsAt()?.let { Logic.human(it) } ?: "never"}\n" +
             "Pending: ${Engine.CHANNELS.sumOf { db.countState(it, "pending") }}   " +
             "Failed: ${Engine.CHANNELS.sumOf { db.countState(it, "failed") }}\n" +
-            "Battery: $pct%${if (plugged) " (charging)" else ""}"
+            "Battery: $pct%${if (plugged) " (charging)" else ""}\n" +
+            "Running since last restart: ${Logic.span(SystemClock.elapsedRealtime())}"
 
         fun state(v: TextView, ready: Boolean, ok: String, error: String) {
             v.text = (if (ready) "" else "Not set up\n") + "Last success: $ok" + if (error != "") "\n⚠️ $error" else ""
@@ -215,7 +217,8 @@ class MainActivity : Activity() {
         val rcs = RcsListener.granted(this)
         if (!rcs) cfg.p.edit().remove("rcs_since").apply()
         val lock = getSystemService(android.app.KeyguardManager::class.java).isDeviceSecure
-        val now = "$sms$notif$batt$rcs$lock"
+        val protection = Engine.advancedProtection(this)
+        val now = "$sms$notif$batt$rcs$lock$protection"
         if (now == permsShown) return
         permsShown = now
         perms.removeAllViews()
@@ -245,12 +248,28 @@ class MainActivity : Activity() {
         row(batt, "Battery optimization exemption") {
             startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg))
         }
-        if (lock) perms.addView(TextView(this).apply {
-            text = "⚠️ This phone has a screen lock. After a restart, nothing is forwarded until someone unlocks it. " +
-                "Some phones restart themselves after 3 days locked: look for \"Inactivity reboot\" or " +
-                "\"Advanced Protection\" in the security settings and turn it off. Before you travel, test with the " +
-                "phone left locked for 4 days."
-        })
+        if (!lock) return
+        fun note(s: String) = perms.addView(TextView(this).apply { text = s })
+        note("⚠️ This phone has a screen lock. After a restart, nothing is forwarded until someone unlocks it.")
+        if (protection) {
+            perms.addView(Button(this).apply {
+                text = "❌ Advanced Protection is on — turn it off"; isAllCaps = false
+                setOnClickListener { startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) }
+            })
+            note("It restarts the phone after 72 hours locked. Look for Advanced Protection on the security settings " +
+                "page, under Other settings.")
+        } else {
+            note((if (Build.VERSION.SDK_INT >= 36) "✅ Advanced Protection is off\n" else "") +
+                "Some phones also have a separate setting that restarts them after about 3 days locked. Apps cannot read " +
+                "it, so check it yourself: " + when (Build.MANUFACTURER.lowercase()) {
+                    "samsung" -> "Security and privacy → More security settings → Inactivity restart."
+                    else -> "in the security settings, or by searching Settings for \"restart\" and \"reboot\"."
+                } + " If you find nothing, leave the phone locked for 4 days, then see above how long it has been running.")
+            perms.addView(Button(this).apply {
+                text = "Open security settings"; isAllCaps = false
+                setOnClickListener { startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS)) }
+            })
+        }
     }
 
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()

@@ -133,9 +133,15 @@ object Engine {
             if (n > 0 || err != "") "$ch: $n failed${if (err != "") ", last error $err" else ""}" else null
         } + listOfNotNull(cfg.p.getString("log_error", "")!!.takeIf { it != "" }?.let { "log: $it" })
         return "smstravel alive — battery $percent%${if (charging) " (charging)" else ""}, ${network(ctx)}, " +
-            "last SMS ${db.lastSmsAt()?.let { Logic.human(it) } ?: "never"}, pending queue $pending" +
+            "last SMS ${db.lastSmsAt()?.let { Logic.human(it) } ?: "never"}, pending queue $pending, " +
+            "running for ${Logic.span(android.os.SystemClock.elapsedRealtime())}" +
             problems.joinToString("") { "\n⚠️ $it" }
     }
+
+    /** Advanced Protection restarts the phone after 72 hours locked. Always false before Android 16, which added it. */
+    fun advancedProtection(ctx: Context): Boolean = Build.VERSION.SDK_INT >= 36 && runCatching {
+        ctx.getSystemService(android.security.advancedprotection.AdvancedProtectionManager::class.java).isAdvancedProtectionEnabled
+    }.getOrDefault(false)
 
     fun battery(ctx: Context): Pair<Int, Boolean> {
         val i = ctx.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return 100 to true

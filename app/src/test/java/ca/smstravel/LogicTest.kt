@@ -62,4 +62,10 @@ class LogicTest {
     @Test fun secretsAreScrubbed() {
         assertEquals("url/bot***/x", Logic.scrub("url/bot123:abc/x", "123:abc", ""))
     }
+
+    @Test fun spanIsReadable() {
+        assertEquals("0 min", Logic.span(59_000))
+        assertEquals("1 h 5 min", Logic.span(65 * 60_000L))
+        assertEquals("4 d 3 h", Logic.span(99 * 3600_000L))
+    }
 }
