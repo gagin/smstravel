@@ -1,0 +1,1 @@
+<network-security-config><base-config><trust-anchors><certificates src="system"/><certificates src="@raw/mock_ca"/></trust-anchors></base-config></network-security-config>
